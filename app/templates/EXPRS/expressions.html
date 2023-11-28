@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+    <title>Математические примеры</title>
+  </head>
+  <body>
+    {% extends 'base.html' %}
+    {% block content %}
+            <div style="display: flex;">
+                <form action="/math/expression" method="post" id="expr" style="margin: 30px;">
+                    <label>Создай свою задачу!
+                        <br>
+                        <input type="number" min="2" name="count_nums" placeholder="Кол-во чисел" required>
+                        <br>
+                        <select name="operation" required>
+                          <option value="+">+</option>
+                          <option value="-">-</option>
+                          <option value="*">*</option>
+                          <option value="//">//</option>
+                          <option value="random">random</option>
+                        </select>
+                        <br>
+                        <input type="number" name="min" placeholder="Мин. число" required>
+                        <br>
+                        <input type="number" name="max" placeholder="Макс. число" required>
+                    </label>
+                    <br>
+                    <button class="button-primary" type="submit" value="Submit" form="expr">Нажми!</button>
+                </form>
+                <br>
+                <form action="/math/solve" method="post" id="slove" style="margin: 30px;">
+                    <label>Решить задачу по её номеру
+                        <br>
+                        <input type="number" min="0" name="expr_id" placeholder="Номер задачи" required>
+                        <br>
+                        <input type="number" min="0" name="user_id" placeholder="Ваш id" required>
+                        <br>
+                        <input type="number" name="user_answer" placeholder="Ваш ответ" required>
+                    </label>
+                    <br>
+                    <button class="button-primary" type="submit" value="Submit" form="slove">Нажми!</button>
+                </form>
+                <br>
+                <form action="/math/expr" method="post" id="expr_id" style="margin: 30px;">
+                    <label>Чтобы найти задачу, введите её номер<br>
+                        <input type="number" min="0" name="expr_id" placeholder="0" required>
+                    </label><br>
+                    <button class="button-primary" type="submit" value="Submit" form="expr_id">Нажми!</button>
+                </form>
+            </div>
+    {% endblock %}
+
+        </body>
+</html>

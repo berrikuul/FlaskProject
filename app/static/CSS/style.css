@@ -1,0 +1,15 @@
+.header{
+    height: 20px;
+    background-color: black;
+    position: relative;
+}
+
+.header .band-header {
+    height: 25px;
+    width: 50%;
+    color: white;
+    font-size: 15px;
+    margin: 0;
+    position: absolute;
+
+}

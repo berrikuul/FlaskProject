@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+
+</head>
+    <body>
+        {% extends 'base.html' %}
+
+        {% block content %}
+        <p style="font-size: 27px; margin-top: 15px;" >Добро пожаловать на мой сайт. Здесь Вы можете создавать собственные примеры, вопросы и решать их. Соревнуйтесь с другими пользователями в колличестве баллов.</p>
+            <form action="/users/leaderboard" method="post" id="rating">
+                <label style="font-size: 23px; margin-top: 15px;">Выберите тип рейтинга</label>
+                <select name="type" id="">
+                    <option name="type" value="zero"></option>
+                    <option name="type" value="graph">График</option>
+                    <option name="type" value="table">Таблица</option>
+                </select>
+            </form>
+
+            <button class="button-primary" type="submit" value="Submit" id="submit" form="rating" style="font-size: 16px;">Посмотреть рейтинг</button>
+
+
+
+            <p id="leaderboard" style="font-size: 20px; margin-top: 15px" align="center">
+                {% block rating_leaderboard %} {% endblock %}
+            </p>
+
+            <p id="graph">
+                {% block rating_graph %} {% endblock %}
+            </p>
+
+
+
+        {% endblock %}
+
+
+
+
+
+    </body>
+</html>

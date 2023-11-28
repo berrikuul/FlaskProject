@@ -1,0 +1,85 @@
+<!DOCTYPE>
+<html lang="ru">
+    <head>
+       <meta charset="utf-8">
+    <title>Вопросы</title>
+  </head>
+  <body>
+     {% extends 'base.html' %}
+    {% block content %}
+
+    <div style="display:flex;">
+        <form action="/questions/create" method="post" id="Quest" style="margin: 30px;">
+            <label>Создать вопрос
+                <br>
+                <input type="text" name="title" placeholder="Введите вопрос" required>
+                <br>
+                <input type="text" name="description" placeholder="Пояснение к вопросу" required>
+                <br>
+                <select name="type" id="" required>
+                    <option name="type" value="zero"></option>
+                    <option name="type" value="ONE-ANSWER">Определённый ответ</option>
+                    <option name="type" value="MULTIPLE-CHOICE">Выбор ответа</option>
+                </select>
+                <br>
+                <p id="p" style="display: none">
+                    1)<input type="text" name="answer" placeholder="Ответ">
+                </p>
+
+                <p id="p1" style="display: none">
+                    1)<input type="text" name="choices1" placeholder="Вариант ответа" required><br>
+                    2)<input type="text" name="choices2" placeholder="Вариант ответа" required><br>
+                    3)<input type="text" name="choices3" placeholder="Вариант ответа" required><br>
+                    4)<input type="text" name="choices4" placeholder="Вариант ответа" required><br>
+                    5)<input type="number" min="1" name="answer1" placeholder="Номер верного ответа" required>
+                </p>
+            </label>
+            <br>
+            <button class="button-primary" type="submit" value="Submit" form="Quest">Нажми!</button>
+        </form>
+
+        <form action="/questions/random" method="get" id="quest_random" style="margin: 30px;">
+            <label>
+                Рандомный вопрос: <br>
+                <button class="button-primary" type="submit" value="Submit" form="quest_random">Нажми!</button>
+            </label>
+        </form>
+
+        <form action="/questions/solve" method="post" id="slove" style="margin: 30px;">
+            <label>
+                Ответить на вопрос: <br>
+                <input type="number" min="0" name="question_id" placeholder="Номер вопроса" required>
+                <br>
+                <input type="number" min="0" name="user_id" placeholder="Ваш id" required>
+                <br>
+                <input type="text" name="user_answer" placeholder="Ваш ответ" required>
+            </label>
+            <br>
+            <button class="button-primary" type="submit" value="Submit" form="slove">Нажми!</button>
+        </form>
+    </div>
+
+
+
+            <script>
+            Quest.type.addEventListener('change', function(e){
+                if(e.target.value === 'zero')
+                    p1.style.display = 'none';
+                    p.style.display = 'none';
+
+                if(e.target.value === 'ONE-ANSWER')
+                    p.style.display = 'block';
+                    p1.style.display = 'none';
+
+                if(e.target.value === 'MULTIPLE-CHOICE')
+                    p1.style.display = 'block';
+
+            })
+        </script>
+
+
+    {% endblock %}
+
+
+    </body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+    <title>Математические примеры</title>
+  </head>
+  <body>
+    {% extends 'base.html' %}
+    {% block content %}
+        <h1 align="center" >Решённая задача</h1>
+        <div class="Information">
+            <p>
+                ID: {{expr.id}} <br>
+                Результат: {{result}} <br>
+                Награда: {{reward}}
+            </p>
+        </div>
+    {% endblock %}
+    </body>
+</html>

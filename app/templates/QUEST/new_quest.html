@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+
+    <title>Вопросы</title>
+  </head>
+  <body>
+     {% extends 'base.html' %}
+    {% block content %}
+        <h1 align="center">Вопрос создан</h1>
+        <div class="Information">
+
+            <p>{% if question.type == "ONE-ANSWER" %}
+                    ID: {{question.id}}<br>
+                    Вопрос: '{{question.title}}' <br>
+                    Пояснение к вопросу: {{question.description}} <br>
+                    Ответ: {{question.answer}}<br>
+                {% endif %}
+
+                {% if question.type == "MULTIPLE-CHOICE" %}
+                    ID: {{question.id}}<br>
+                    Вопрос: '{{question.title}}' <br>
+                    Пояснение к вопросу: {{question.description}} <br>
+                    Вариатны ответов:<br>
+                    {% for choice in question.choices %}
+                    <li>{{choice}}</li>
+                    {% endfor %}<br>
+                    Ответ: {{question.answer}}<br>
+                {% endif %}
+
+            </p>
+        </div>
+    {% endblock %}
+    </body>
+</html>

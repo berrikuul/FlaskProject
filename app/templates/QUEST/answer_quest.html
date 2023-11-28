@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+
+    <title>Вопрос</title>
+  </head>
+  <body>
+     {% extends 'base.html' %}
+    {% block content %}
+        <h1 align="center" >Решённый вопрос</h1>
+        <div class="Information">
+            <p>
+                ID: {{question.id}}<br>
+                Вопрос: {{question.title}}<br>
+                Пояснение к вопросу: {{question.description}}<br>
+                Результат: {{result}}<br>
+                Награда: {{reward}}
+            </p>
+        </div>
+    {% endblock %}
+    </body>
+</html>

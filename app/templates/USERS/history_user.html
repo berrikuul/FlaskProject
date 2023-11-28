@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+    <title>Профиль</title>
+  </head>
+  <body>
+     {% extends 'base.html' %}
+    {% block content %}
+        <h1 align="center">История решённых задач</h1>
+        <div class="Information">
+
+            <p>История <br>
+                {% for his in history%}
+                    {% if his.type == expression %}
+                            ID: {{his.id}}<br>
+                            Задача: {{his.string_expression}} <br>
+                            Ответ пользователя: {{his.user_answer}} <br>
+                            Награда: {{his.reward}} <br>
+                    {% endif %}
+                    <p></p>
+                    {% if his.type == "ONE-ANSWER" %}
+                                ID: {{his.id}}<br>
+                                Вопрос: '{{his.title}}' <br>
+                                Пояснение к вопросу: {{his.description}} <br>
+                                Ответ пользователя: {{his.user_answer}} <br>
+                                Награда: {{his.reward}} <br>
+                    {% endif %}
+                    <p></p>
+                    {% if his.type == "MULTIPLE-CHOICE" %}
+                                ID: {{his.id}}<br>
+                                Вопрос: '{{his.title}}' <br>
+                                Пояснение к вопросу: {{his.description}} <br>
+                                Вариатны ответов:<br>
+                                {% for choice in his.choices %}
+                                   <li>{{choice}}</li>
+                                {% endfor %}<br>
+                                Ответ пользователя: {{his.user_answer}} <br>
+                                Награда: {{his.reward}} <br>
+                    {% endif %}
+                    <p></p>
+                {% endfor %}
+            {% endblock %}
+
+            </p>
+        </div>
+    </body>
+</html>

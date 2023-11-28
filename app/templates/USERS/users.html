@@ -1,0 +1,47 @@
+<!DOCTYPE>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+        <title>Профиль</title>
+    </head>
+    <body>
+    {% extends 'base.html' %}
+    {% block content %}
+    <div style="display: flex;">
+        <form action="/user/create" method="post" id="user_create" style="margin: 30px;">
+            <label> Регестрация
+                <br>
+                <input type="text" name="first_name" placeholder="Имя" required>
+                <br>
+                <input type="text" name="last_name" placeholder="Фамилия" >
+                <br>
+                <input type="tel" name="phone" placeholder="Номер телефона">
+                <br>
+                <input type="email" name="email" placeholder="Эл. почта">
+                <br>
+                <input type="password" name="password" placeholder="Пароль">
+            </label>
+            <br>
+            <button class="button-primary" type="submit" value="Submit" form="user_create">Нажми!</button>
+        </form>
+        <form action="/user/search" method="post" id="user_search" style="margin: 30px;">
+            <label> Постмотреть пользователя по его ID <br>
+                <input type="number" min="0" name="user_id" placeholder="id" required>
+            </label>
+            <br>
+            <button class="button-primary" type="submit" value="Submit" form="user_search">Нажми!</button>
+        </form>
+        <form action="/users/id/history" method="post" id="user_history" style="margin: 30px;">
+            <label>История решённых задач
+                <br>
+                <input type="number" min="0" name="user_id" placeholder="id" required>
+                <br>
+                <button class="button-primary" type="submit" value="Submit" form="user_history">Нажми!</button>
+            </label>
+        </form>
+    </div>
+    {% endblock %}
+
+    </body>
+
+</html>
